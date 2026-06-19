@@ -1,0 +1,9 @@
+
+
+# Project build files
+*.o
+*/build/*
+
+# Vim files
+*.swp
+*.swo
