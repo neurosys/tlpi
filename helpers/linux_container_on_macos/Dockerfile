@@ -1,6 +1,10 @@
 FROM ubuntu:26.04
 
+ENV TZ=Europe/Bucharest DEBIAN_FRONTEND=noninteractive
+
 RUN apt update
+RUN yes | unminimize
+RUN apt install -y tzdata net-tools 
 RUN apt install -y sudo hostname passwd
 RUN apt install -y binutils moreutils diffutils
 RUN apt install -y gcc g++ gdb clang python3
@@ -14,6 +18,7 @@ RUN apt install -y vim screen
 RUN apt install -y direnv fzf stow bvi strace nmap ncdu
 RUN apt install -y htop
 RUN apt install -y curl wget 
+RUN apt install -y manpages
 
 RUN useradd -s /usr/bin/zsh -U -m neurosys
 
