@@ -3,7 +3,7 @@ FROM ubuntu:26.04
 ENV TZ=Europe/Bucharest DEBIAN_FRONTEND=noninteractive
 
 RUN apt update
-RUN yes | unminimize
+RUN apt install -y unminimize
 RUN apt install -y tzdata net-tools 
 RUN apt install -y sudo hostname passwd
 RUN apt install -y binutils moreutils diffutils
@@ -18,7 +18,7 @@ RUN apt install -y vim screen
 RUN apt install -y direnv fzf stow bvi strace nmap ncdu
 RUN apt install -y htop
 RUN apt install -y curl wget 
-RUN apt install -y manpages
+RUN apt install -y manpages man-db
 
 RUN useradd -s /usr/bin/zsh -U -m neurosys
 
@@ -46,7 +46,5 @@ ENV PATH=/home/linuxbrew/.linuxbrew/bin:$PATH
 RUN bash -c "HOMEBREW_CURLRC=1 brew install -y lf yazi delta btop eza dysk bat tmux yq jq tldr neovim lazygit gitui uv"
 
 WORKDIR /home/neurosys
-
-ENTRYPOINT ["/usr/bin/bash"]
 
 CMD ["/usr/bin/zsh"]
